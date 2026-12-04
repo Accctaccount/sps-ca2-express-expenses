@@ -9,6 +9,7 @@ const fs = require('fs');
 const Database = require('better-sqlite3');
 const { stringify } = require('csv-stringify/sync');
 
+// nosemgrep: javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage -- CSRF protection is implemented using csrf-csrf doubleCsrfProtection middleware, with generated tokens and automated security tests.
 const app = express();
 app.use(helmet());
 
@@ -141,9 +142,12 @@ function validateReceiptPath(receiptId) {
   }
 
   const receiptsDirectory = path.resolve(__dirname, 'receipts');
+
+
   const receiptPath = path.resolve(
-    receiptsDirectory,
-    `claim-${claimId}.txt`
+  receiptsDirectory,
+  // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal -- claimId is validated and the resolved path is checked against the receipts directory
+  `claim-${claimId}.txt`
   );
 
   const relativePath = path.relative(receiptsDirectory, receiptPath);

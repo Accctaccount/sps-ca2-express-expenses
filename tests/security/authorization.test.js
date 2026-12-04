@@ -15,14 +15,18 @@ const testDir = fs.mkdtempSync(
 const dbPath = path.join(testDir, 'test.db');
 
 process.env.DB_PATH = dbPath;
-process.env.JWT_SECRET = 'test-secret-key-at-least-32-characters-long';
+process.env.JWT_SECRET ||= require('node:crypto')
+  .randomBytes(32)
+  .toString('hex');
 
 let app;
 let db;
 
 const JWT_SECRET = process.env.JWT_SECRET;
-process.env.CSRF_SECRET = 'test-csrf-secret-at-least-32-characters-long';
-
+process.env.CSRF_SECRET ||= require('node:crypto')
+  .randomBytes(32)
+  .toString('hex');
+  
 before(() => {
   db = new Database(dbPath);
 
