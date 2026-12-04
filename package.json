@@ -1,0 +1,26 @@
+{
+  "name": "meridian-expenses-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INTENTIONALLY VULNERABLE teaching artefact — CCT PGDip Cybersecurity, Secure Programming and Scripting CA1. Do not deploy.",
+  "main": "server.js",
+  "scripts": {
+    "seed": "node seed.js",
+    "start": "node server.js",
+    "test:security": "node --test tests/security/*.test.js"
+  },
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "better-sqlite3": "^11.3.0",
+    "cookie-parser": "^1.4.6",
+    "csrf-csrf": "^4.1.0",
+    "csv-stringify": "^6.9.0",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

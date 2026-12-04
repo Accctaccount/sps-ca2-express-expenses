@@ -1,0 +1,5 @@
+Meridian Expenses — receipt for claim 5
+Sample data. Not a real receipt.
+Date: 2026-12-03T16:17:13.003Z
+Merchant: Amazon
+Amount: €129.99

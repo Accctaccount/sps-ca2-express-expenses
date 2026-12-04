@@ -1,0 +1,5 @@
+Meridian Expenses — receipt for claim 1
+Sample data. Not a real receipt.
+Date: 2026-12-03T16:17:13.002Z
+Merchant: Dublin Coach
+Amount: €24.5

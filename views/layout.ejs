@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Meridian Expenses</title>
+
+
+</head>
+
+<body>
+
+<nav>
+
+  <% if (typeof user !== 'undefined' && user) { %>
+
+    <a href="/">Claims</a>
+
+    <% if (user.role === 'admin') { %>
+
+      <p>
+        <a href="/admin/claims">
+          View All Expense Claims
+        </a>
+      </p>
+
+      <p>
+        <a href="/admin/users">
+            View all users
+        </a>
+      </p>
+
+    <% } %>
+
+    <form method="post" action="/logout">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit">Log out</button>
+    </form>
+
+  <% } else { %>
+
+    <a href="/login">Log in</a>
+
+  <% } %>
+
+</nav>
+</body>
+</html>

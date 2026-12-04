@@ -1,0 +1,22 @@
+# Dependencies, they would clutter the repo
+node_modules/
+
+# Environment variables and secrets, nothing to go public
+.env
+.env.*
+!.env.example
+
+# Local database, it can be seeded from seed.js
+expenses.db
+*.db
+
+# Authentication and exported data
+cookies.txt
+*-export.csv
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store

@@ -1,0 +1,33 @@
+
+<%- include('layout') %>
+
+<h1>All Expense Claims</h1>
+
+<p>Administrator: <%= user.username %></p>
+
+<table>
+  <tr>
+    <th>Claim ID</th>
+    <th>Username</th>
+    <th>Name</th>
+    <th>Merchant</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Note</th>
+  </tr>
+
+  <% claims.forEach(function(c) { %>
+    <tr>
+      <td><%= c.id %></td>
+      <td><%= c.username %></td>
+      <td><%= c.name %></td>
+      <td><%= c.merchant %></td>
+      <td>&euro;<%= c.amount %></td>
+      <td><%= c.status %></td>
+      <td><%= c.note %></td>
+    </tr>
+  <% }); %>
+</table>
+
+</body>
+</html>
