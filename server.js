@@ -23,10 +23,10 @@ const {
   getSecret: () => process.env.CSRF_SECRET,
 
   getSessionIdentifier: (req) => {
-    return req.cookies?.token || 'anonymous';
+  return req.cookies?.token || 'anonymous';
   },
 
-  cookieName: '__Host-csrf',
+  cookieName: 'csrf-token',
 
   cookieOptions: {
     httpOnly: true,
@@ -112,7 +112,15 @@ function updateClaimStatus(claimId, userId, status) {
 }
 
 function getUserByUsername(username) {
-  return db.prepare('SELECT id, username, password, name, role FROM users WHERE username = ?').get(username);
+  return db.prepare(
+    'SELECT id, username, password, name, role FROM users WHERE username = ?'
+  ).get(username);
+}
+
+function getPublicUserById(userId) {
+  return db.prepare(
+    'SELECT id, username, name, email, role FROM users WHERE id = ?'
+  ).get(userId);
 }
 
 async function authenticateUser(username, password) {
@@ -296,8 +304,13 @@ app.post('/profile', authenticateToken, (req, res) => {
 });
 
   app.get('/claim/new', authenticateToken, (req, res) => {
-    res.render('new-claim', { user: req.user });
+  const csrfToken = generateCsrfToken(req, res);
+
+  res.render('new-claim', {
+    user: req.user,
+    csrfToken
   });
+});
 
   app.post('/claim', authenticateToken, (req, res) => {
     const { merchant, amount, note } = req.body;
@@ -399,14 +412,29 @@ app.get('/admin/claims', authenticateToken, requireRole('admin'), (req, res) => 
 
   res.render('admin-claims', {
     claims,
-    user: req.user
+    user: req.user,
+    csrfToken: generateCsrfToken(req, res)
   });
 });
 
-app.get('/admin/users', authenticateToken, requireRole('admin'), (req, res) => {
-  const users = db.prepare('SELECT id, username, name, role FROM users').all();
-  res.render('admin', { users, user: req.user });
-});
+app.get('/admin/users',
+  authenticateToken,
+  requireRole('admin'),
+  (req, res) => {
+
+    const users = db.prepare(
+      'SELECT id, username, name, role FROM users'
+    ).all();
+
+    const csrfToken = generateCsrfToken(req, res);
+
+    res.render('admin', {
+      users,
+      user: req.user,
+      csrfToken
+    });
+  }
+);
 
 app.post('/admin/users', authenticateToken, requireRole('admin'), (req, res) => {
   const { username, name, role, password } = req.body;

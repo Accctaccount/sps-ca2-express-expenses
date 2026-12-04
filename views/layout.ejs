@@ -13,19 +13,22 @@
 
   <% if (typeof user !== 'undefined' && user) { %>
 
-    <a href="/">Claims</a>
+    <a href="/">
+      <button type="submit">Claims</button>
+    </a>
 
     <% if (user.role === 'admin') { %>
 
       <p>
         <a href="/admin/claims">
-          View All Expense Claims
+          <button type="submit">View All Expense Claims</button>
+          
         </a>
       </p>
 
       <p>
         <a href="/admin/users">
-            View all users
+          <button type="submit">View all users</button>
         </a>
       </p>
 

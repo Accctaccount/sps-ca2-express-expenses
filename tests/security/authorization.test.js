@@ -96,6 +96,24 @@ function createToken(uid, username) {
   );
 }
 
+function createCsrfAgent() {
+  return request.agent(app);
+}
+
+async function getCsrfToken(agent) {
+  const response = await agent.get('/login');
+
+  assert.equal(response.status, 200);
+
+  const match = response.text.match(
+    /name="_csrf"\s+value="([^"]+)"/
+  );
+
+  assert.ok(match, 'CSRF token should be present in login form');
+
+  return match[1];
+}
+
 test('IDOR: user can access their own claim', async () => {
   const token = createToken(1, 'jdoe');
 
@@ -177,4 +195,73 @@ test('EXPORT: unauthenticated access is denied', async () => {
     .get('/export');
 
   assert.equal(response.status, 401);
+});
+
+test('CSRF: POST without token is rejected', async () => {
+  const agent = createCsrfAgent();
+
+  const response = await agent
+    .post('/login')
+    .type('form')
+    .send({
+      username: 'invalid',
+      password: 'invalid'
+    });
+
+  assert.equal(response.status, 403);
+});
+
+test('CSRF: POST with invalid token is rejected', async () => {
+  const agent = createCsrfAgent();
+
+  await getCsrfToken(agent);
+
+  const response = await agent
+    .post('/login')
+    .type('form')
+    .send({
+      username: 'invalid',
+      password: 'invalid',
+      _csrf: 'invalid-csrf-token'
+    });
+
+  assert.equal(response.status, 403);
+});
+
+test('CSRF: valid token allows request to reach authentication', async () => {
+  const agent = createCsrfAgent();
+
+  const csrfToken = await getCsrfToken(agent);
+
+  const response = await agent
+    .post('/login')
+    .type('form')
+    .send({
+      username: 'invalid',
+      password: 'invalid',
+      _csrf: csrfToken
+    });
+
+  assert.equal(response.status, 401);
+  assert.match(response.text, /Invalid username or password/);
+});
+
+test('RECEIPT: invalid receipt IDs are rejected', async () => {
+  const token = createToken(1, 'jdoe');
+
+  const invalidIds = [
+    '../etc/passwd',
+    '../../server.js',
+    '-1',
+    '0',
+    'abc'
+  ];
+
+  for (const id of invalidIds) {
+    const response = await request(app)
+      .get(`/receipt/${encodeURIComponent(id)}`)
+      .set('Authorization', `Bearer ${token}`);
+
+    assert.equal(response.status, 400);
+  }
 });
