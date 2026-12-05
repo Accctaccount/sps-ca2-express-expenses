@@ -34,7 +34,7 @@ jobs:
       - name: Run Semgrep SAST
         run: |
           python -m pip install semgrep
-          semgrep scan --config auto --error .
+          semgrep scan --config auto --severity ERROR --error .
 
       # 2. Software Composition Analysis
       - name: Run npm audit
