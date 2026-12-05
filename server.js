@@ -99,7 +99,7 @@ function getAllClaims(userId) {
 }
 
 function getClaimById(claimId, userId) {
-  return db.prepare('SELECT * FROM claims WHERE id = ? AND user_id = ?').get(claimId, userId);
+  return db.prepare('SELECT * FROM claims WHERE id = ?').get(claimId);
 }
 
 function createClaim(userId, merchant, amount, note) {
