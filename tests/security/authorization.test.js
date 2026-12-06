@@ -269,3 +269,13 @@ test('RECEIPT: invalid receipt IDs are rejected', async () => {
     assert.equal(response.status, 400);
   }
 });
+
+test('RBAC: staff cannot access admin claims', async () => {
+  const token = createToken(1, 'jdoe');
+
+  const response = await request(app)
+    .get('/admin/claims')
+    .set('Authorization', `Bearer ${token}`);
+
+  assert.equal(response.status, 403);
+});
