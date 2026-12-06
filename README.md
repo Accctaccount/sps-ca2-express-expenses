@@ -1,6 +1,7 @@
 # Meridian Expenses — Node.js / Express
 
 Issued for **CCT PGDip Cybersecurity (Sep 2026 intake)**, Secure Programming and Scripting, **CA1 (40%)**.
+Used also for the **CA2 (60%) since it was allowed to use it**
 
 > ## ⚠️ This application is deliberately insecure
 > It is a teaching artefact. It contains multiple serious, exploitable security
@@ -34,28 +35,12 @@ Sample accounts (the passwords are weak on purpose):
 | `achen` | `Summer2026` | finance |
 | `admin` | `admin` | admin |
 
-## Your task
+## What has been changed since the CA1
 
-The brief is the authority — this file only tells you how to run the thing. In
-summary you must identify **at least six distinct security vulnerabilities**,
-demonstrate each one, classify it, assess its impact, and fix it.
+This repo has been updated, the main branch has the issues that were found on CA1.
+The vulnerable branch has also been updated, it includes all the fixes of the main branch,
+but an IDOR vulnerability has been introduced. This to demonstrate that the github action pipeline works as expected.
 
-Two things students routinely lose marks on:
 
-- **Six distinct vulnerabilities, not six instances of one.** Three injectable
-  parameters in the same query pattern is one vulnerability found three times.
-- **A proof-of-concept is required.** "This looks vulnerable to X" scores far
-  below a request, a response and a screenshot showing X actually happening.
 
-## Rules of engagement
 
-Test **only** this application, **only** on your own machine, **only** on
-localhost. Nothing here authorises you to test any CCT system, any third-party
-site, or anything else. Doing so is a disciplinary matter and, under the Criminal
-Justice (Offences Relating to Information Systems) Act 2017, potentially a
-criminal one.
-
-## Declaring AI use
-
-The AI Fluency declaration table in the brief is compulsory. Using a tool to help
-find or explain a vulnerability is permitted; not declaring it is not.
